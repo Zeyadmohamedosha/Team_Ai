@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Team AI — smarter tools, better results.">
+  <title>Team AI | Smarter Tools. Better Results.</title>
+  <link rel="icon" type="image/png" href="images/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="images/hero.webp">
+  <script>document.documentElement.classList.add("js")</script>
+  <!-- style.css first: it holds the design tokens used by the other files -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/navbar.css">
+  <link rel="stylesheet" href="css/header.css">
+</head>
+<body>
+  <!-- Each data-include slot is replaced by its file from /components (via fetch).
+       The HTML inside a slot is a fallback copy, used when the page is opened without a web server. -->
+  <div data-include="components/navbar.html">
+    <!-- fallback copy of components/navbar.html (used when opened by double-click) -->
+    <header class="site-header" id="top">
+        <nav class="navbar container" aria-label="Main navigation">
+          <a class="brand" href="#home" aria-label="Team AI home">
+            <img class="brand-logo" src="images/logo.png" alt="Team AI" width="118" height="46">
+          </a>
+          <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+          <div class="nav-links">
+            <a class="active" href="">Home</a>
+            <a href="">Tools</a>
+            <a href="">About</a>
+            <a href="../../team/team.html">Team</a>
+            <a href="../../contact1/contact.html">Contact</a>
+          </div>
+          <div class="user-menu" id="userMenu">
+            <button class="profile" id="profileBtn" aria-haspopup="true" aria-expanded="false">
+              <span class="avatar" data-user-initials>ZA</span>
+              <span class="profile-name" data-user-name>Zeyad</span>
+              <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="dropdown" id="profileDropdown" role="menu">
+              <div class="dd-head">
+                <span class="avatar big" data-user-initials>ZA</span>
+                <div>
+                  <strong data-user-name>Zeyad</strong>
+                  <small data-user-email>zeyad@example.com</small>
+                </div>
+              </div>
+              <div class="dd-sep"></div>
+              <a role="menuitem" href="#profile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4.2"/><path d="M3.5 21c.4-4.6 4-7 8.5-7s8.1 2.4 8.5 7z"/></svg>My Profile</a>
+              <a role="menuitem" href="#settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M10.3 2h3.4l.5 2.6c.5.2 1 .5 1.5.8l2.5-.9 1.7 2.9-2 1.7c.1.6.1 1.3 0 1.9l2 1.7-1.7 2.9-2.5-.9c-.5.3-1 .6-1.5.8l-.5 2.6h-3.4l-.5-2.6c-.5-.2-1-.5-1.5-.8l-2.5.9-1.7-2.9 2-1.7a6 6 0 010-1.9l-2-1.7 1.7-2.9 2.5.9c.5-.3 1-.6 1.5-.8zM12 9a3 3 0 100 6 3 3 0 000-6z"/></svg>Account Settings</a>
+              <a role="menuitem" href="#dashboard"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="3" y="13" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/></svg>My Dashboard</a>
+              <a role="menuitem" href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="o" cx="12" cy="12" r="9.2"/><path class="o" d="M9.2 9.3a2.9 2.9 0 115 2c-.9.7-2.2 1.2-2.2 2.7"/><circle cx="12" cy="17.6" r="1.1" stroke="none"/></svg>Help &amp; Support</a>
+              <div class="dd-sep"></div>
+              <a role="menuitem" href="#" class="logout" id="logoutBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="o" d="M10 4H6a2 2 0 00-2 2v12a2 2 0 002 2h4"/><path class="o" d="M16 8l4 4-4 4M20 12H9"/></svg>Logout</a>
+            </div>
+          </div>
+        </nav>
+      </header>
+  </div>
+
+  <main>
+    <div data-include="components/header.html">
+    <!-- fallback copy of components/header.html (used when opened by double-click) -->
+    <section class="hero" id="home">
+          <div class="container hero-inner">
+            <div class="hero-copy">
+              <span class="eyebrow">YOUR SMARTER WORKSPACE</span>
+              <h1>Smarter Tools.<br><span class="gradient-text">Better Results.</span></h1>
+              <p>Team AI provides powerful tools to help you<br class="desktop-only"> work smarter, create faster, and achieve more.</p>
+              <div class="hero-actions">
+                <a class="btn btn-primary" href="">Get Started <span>→</span></a>
+                <a class="btn btn-light" href="">Explore Tools</a>
+              </div>
+            </div>
+          </div>
+        </section>
+  </div>
+    <div data-include="components/features.html">
+    <!-- fallback copy of components/features.html (used when opened by double-click) -->
+    <section class="feature-strip container" id="programs" data-stagger="6">
+          <article class="feature"><span class="icon blue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></span><h3>Powerful &amp; Intelligent</h3><p>Advanced AI tools designed to deliver accurate and high-quality results.</p></article>
+          <article class="feature"><span class="icon violet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><rect x="9.5" y="10.5" width="5" height="4" rx="1"/><path d="M10.5 10.5V9a1.5 1.5 0 013 0v1.5"/></svg></span><h3>Secure &amp; Private</h3><p>Your data is encrypted and protected with enterprise-grade security.</p></article>
+          <article class="feature"><span class="icon purple"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg></span><h3>Save Time</h3><p>Automate repetitive tasks and get more done in less time every day.</p></article>
+          <article class="feature"><span class="icon cyan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><h3>Easy to Use</h3><p>Intuitive and user-friendly interface for everyone, no learning curve.</p></article>
+          <article class="feature"><span class="icon teal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.4 7.85c-.05.32.06.65.29.88l1.57 1.57a2.4 2.4 0 010 3.41l-1.61 1.61a.98.98 0 01-.84.28c-.47-.07-.8-.48-.97-.93a2.5 2.5 0 10-3.21 3.21c.45.17.86.5.93.97a.98.98 0 01-.28.84l-1.61 1.61a2.4 2.4 0 01-3.41 0l-1.57-1.57a1.03 1.03 0 00-.88-.29c-.49.07-.84.5-1.02.97a2.5 2.5 0 11-3.24-3.24c.46-.18.9-.53.97-1.02a1.03 1.03 0 00-.29-.88l-1.57-1.57a2.4 2.4 0 010-3.41l1.53-1.53c.24-.24.58-.35.92-.3.52.08.88.53 1.07 1.01a2.5 2.5 0 103.26-3.26c-.48-.2-.93-.56-1.01-1.07-.05-.34.06-.68.3-.92l1.53-1.53a2.4 2.4 0 013.41 0l1.57 1.57c.23.23.56.34.88.29.49-.07.84-.5 1.02-.97a2.5 2.5 0 113.24 3.24c-.46.18-.9.53-.97 1.02z"/></svg></span><h3>All-in-One Platform</h3><p>Everything you need in one place to create, convert, and enhance.</p></article>
+          <article class="feature"><span class="icon gold"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span><h3>Reliable Performance</h3><p>Built for speed, stability, and 24/7 consistent performance.</p></article>
+        </section>
+  </div>
+    <div data-include="components/why-us.html">
+    <!-- fallback copy of components/why-us.html (used when opened by double-click) -->
+    <section class="why-section section container" id="about">
+          <div class="section-heading" data-reveal>
+            <span class="eyebrow">BUILT AROUND YOU</span>
+            <h2>Why Choose <span class="gradient-text">Our Platform?</span></h2>
+            <p>We combine powerful technology with ease of use<br> to deliver the best experience.</p>
+          </div>
+          <div class="why-grid" data-stagger="4">
+            <article class="why-card"><span class="why-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span><h3>AI-Powered Automation</h3><p>Simplify complex tasks with intelligent automation.</p></article>
+            <article class="why-card"><span class="why-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span><h3>Multi-Language Support</h3><p>Interact with content in different languages effortlessly.</p></article>
+            <article class="why-card"><span class="why-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span><h3>Seamless Integration</h3><p>Access all tools from a unified and intuitive interface.</p></article>
+            <article class="why-card"><span class="why-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg></span><h3>Constant Growth</h3><p>The platform continuously evolves with new AI capabilities.</p></article>
+          </div>
+        </section>
+  </div>
+    <div data-include="components/tools.html">
+    <!-- fallback copy of components/tools.html (used when opened by double-click) -->
+    <section class="tools-section section container" id="tools">
+          <div class="section-heading" data-reveal>
+            <span class="eyebrow">TOOLS PREVIEW</span>
+            <h2>Our <span class="gradient-text">AI Tools</span></h2>
+            <p>Access all AI tools in one place with<br> a simple and organized interface.</p>
+          </div>
+          <div class="tools-grid" data-stagger="4">
+            <article class="tool-card"><span class="tool-icon purple-bg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 10h.01M12 10h.01M16 10h.01"/></svg></span><h3>AI Chat Assistant</h3><p>Chat with our intelligent AI assistant and get answers to your questions.</p><a href="#contact">Try Now <b>→</b></a></article>
+            <article class="tool-card"><span class="tool-icon green-bg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v4"/></svg></span><h3>Speech To Text</h3><p>Convert your voice into accurate written text instantly.</p><a href="#contact">Try Now <b>→</b></a></article>
+            <article class="tool-card"><span class="tool-icon blue-bg"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></span><h3>Text To Speech</h3><p>Turn any text into natural human-like speech in seconds.</p><a href="#contact">Try Now <b>→</b></a></article>
+            <article class="tool-card"><span class="tool-icon orange-bg"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></span><h3>Text To Image</h3><p>Generate high-quality images from your text descriptions.</p><a href="#contact">Try Now <b>→</b></a></article>
+            <article class="tool-card"><span class="tool-icon red-bg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8M16 17H8M10 9H8"/></svg></span><h3>Image To Text</h3><p>Extract and convert text from images using advanced OCR.</p><a href="#contact">Try Now <b>→</b></a></article>
+            <article class="tool-card"><span class="tool-icon cyan-bg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4V2M15 16v-2M8 9h2M20 9h2M17.8 11.8L19 13M17.8 6.2L19 5M12.2 6.2L11 5"/><path d="M3 21l9-9"/></svg></span><h3>Background Remover</h3><p>Remove image backgrounds in one click with AI.</p><a href="#contact">Try Now <b>→</b></a></article>
+            <article class="tool-card"><span class="tool-icon yellow-bg"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg></span><h3>QR Code Generator</h3><p>Generate QR codes quickly for any link or text.</p><a href="#contact">Try Now <b>→</b></a></article>
+            <article class="tool-card"><span class="tool-icon violet-bg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg></span><h3>AI Translation</h3><p>Translate text into multiple languages accurately.</p><a href="#contact">Try Now <b>→</b></a></article>
+          </div>
+          <button class="btn btn-outline" id="viewAll" data-reveal>View All Tools <span>→</span></button>
+        </section>
+  </div>
+  </main>
+  <footer class="footer">
+        <div class="footer-top">
+            <!-- العمود الأول: الشعار والوصف -->
+            <div class="footer-col brand-col">
+                <div class="logo"><img src="./images/logo.png" width="200px" alt=""> </div>
+                <p class="brand-desc">A smart and powerful platform that brings all AI tools you need in one place.
+                    Simple, fast, and secure.</p>
+                <div class="footer-email">
+                    <i class="fa-regular fa-envelope"></i> info@aiplatform.com
+                </div>
+                <div class="footer-socials">
+                    <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                </div>
+            </div>
+            <!-- العمود الثاني: روابط سريعة -->
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#"><i class="fa-solid fa-chevron-right"></i> Home</a></li>
+                    <li><a href="#"><i class="fa-solid fa-chevron-right"></i> Tools</a></li>
+                    <li><a href="#"><i class="fa-solid fa-chevron-right"></i> About</a></li>
+                    <li><a href="#"><i class="fa-solid fa-chevron-right"></i> Team</a></li>
+                    <li><a href="#"><i class="fa-solid fa-chevron-right"></i> Contact</a></li>
+                </ul>
+            </div>
+            <!-- العمود الثالث: أدوات الذكاء الاصطناعي -->
+            <div class="footer-col">
+                <h4>AI Tools</h4>
+                <ul class="tools-list">
+                    <li><a href="#">AI Chat Assistant</a></li>
+                    <li><a href="#">Speech To Text</a></li>
+                    <li><a href="#">Text To Speech</a></li>
+                    <li><a href="#">Text To Image</a></li>
+                    <li><a href="#">Image To Text</a></li>
+                    <li><a href="#">Background Remover</a></li>
+                    <li><a href="#">QR Code Generator</a></li>
+                    <li><a href="#">AI Translation</a></li>
+                </ul>
+            </div>
+            <!-- العمود الرابع: الدعم -->
+            <div class="footer-col">
+                <h4>Support</h4>
+                <ul class="tools-list">
+                    <li><a href="#">Help Center</a></li>
+                    <li><a href="#">FAQs</a></li>
+                    <li><a href="#">How It Works</a></li>
+                    <li><a href="#">Terms Of Service</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                </ul>
+            </div>
+            <!-- العمود الخامس: النشرة البريدية -->
+            <div class="footer-col newsletter-col">
+                <h4>Stay Connected</h4>
+                <p>Subscribe to our newsletter to get the latest updates and news.</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Enter your email" required>
+                    <button type="submit"><i class="fa-regular fa-paper-plane"></i> Subscribe</button>
+                </form>
+            </div>
+        </div>
+        <!-- الشريط السفلي لحقوق الملكية -->
+        <div class="footer-bottom">
+            <p>© 2026 AI Platform. All rights reserved.</p>
+            <div class="bottom-links">
+                <a href="#">Terms Of Service</a>
+                <span>|</span>
+                <a href="#">Privacy Policy</a>
+                <span>|</span>
+                <a href="#">Cookie Policy</a>
+            </div>
+            <a href="#" class="back-to-top">
+                <span class="arrow-circle"><i class="fa-solid fa-arrow-up"></i></span> Back to top
+            </a>
+        </div>
+    </footer>
+  <script src="js/script.js"></script>
+</body>
+</html>

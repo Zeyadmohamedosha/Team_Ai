@@ -1,0 +1,599 @@
+:root {
+  --navy: #0f2a6b;
+  --text-muted: #4a5a86;
+  --blue: #2563eb;
+  --cyan: #16a8f0;
+  --purple: #a855f7;
+  --pink: #e879f9;
+  --grad: linear-gradient(90deg,
+      #0ab4ff 0%,
+      #3b82f6 45%,
+      #a855f7 100%);
+  --nav-h: 76px;
+  --navy: #12366f;
+  /* headings */
+  --text: #3a5174;
+  /* body text */
+  --muted: #566b8a;
+  /* secondary text (WCAG AA on white) */
+  --blue: #2b9be0;
+  --purple: #9147e9;
+  --line: #e5eff8;
+  --bg: #f4faff;
+  --gradient: linear-gradient(105deg, #35a9e8, #9146e8);
+  --radius: 16px;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Inter", system-ui, -apple-system,
+    "Segoe UI", Roboto, sans-serif;
+  background-image: url("./back.png");
+  background-size: cover;
+  background-position: center top;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+:focus-visible {
+  outline: 3px solid rgba(26, 115, 232, 0.45);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+.hero {
+  min-height: calc(100vh - var(--nav-h));
+  min-height: calc(100svh - var(--nav-h));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding:
+    clamp(40px, 8vh, 96px) 20px clamp(60px, 10vh, 140px);
+}
+
+.hero h1 {
+  font-size: clamp(2.6rem, 7vw, 5.6rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+  color: var(--navy);
+}
+
+.hero h1 .name {
+  background: var(--grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero h1 .name::after {
+  content: "!";
+  -webkit-text-fill-color: var(--pink);
+}
+
+.hero-subtitle {
+  margin-top: clamp(18px, 3vh, 28px);
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.hero-subtitle span {
+  display: block;
+}
+
+.cta {
+  margin-top: clamp(32px, 5vh, 52px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 18px 40px;
+  border-radius: 16px;
+  background: linear-gradient(90deg,
+      #0ab4ff 0%,
+      #3b82f6 50%,
+      #a855f7 100%);
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 600;
+  box-shadow: 0 16px 36px rgba(96, 110, 250, 0.35);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 22px 44px rgba(96, 110, 250, 0.42);
+}
+
+.cta:active {
+  transform: translateY(0);
+}
+
+.cta-icon i {
+  border: 2px solid #fff;
+  border-radius: 3px;
+}
+
+.cta-arrow {
+  font-size: 1.2rem;
+  transition: transform 0.2s ease;
+}
+
+.cta:hover .cta-arrow {
+  transform: translateX(4px);
+}
+
+@media (max-width: 900px) {
+  .navbar {
+    padding: 15px 25px;
+  }
+
+  .nav-links {
+    gap: 15px;
+  }
+
+  .nav-links a {
+    font-size: 14px;
+  }
+
+  .logo {
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 600px) {
+  :root {
+    --nav-h: 66px;
+  }
+
+  .navbar {
+    min-height: var(--nav-h);
+    padding: 12px 16px;
+    gap: 12px;
+  }
+
+  .logo {
+    font-size: 18px;
+  }
+
+  .nav-links {
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .nav-links a {
+    font-size: 12px;
+    margin: 0;
+  }
+
+  .user-profile {
+    gap: 5px;
+    font-size: 12px;
+  }
+
+  .avatar {
+    padding: 8px;
+    font-size: 11px;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.3rem, 10vw, 3.5rem);
+  }
+
+  .hero h1 .name::after {
+    content: "!";
+  }
+
+  .hero-subtitle span {
+    display: inline;
+  }
+
+  .cta {
+    width: 100%;
+    max-width: 340px;
+    padding: 16px 24px;
+    font-size: 1rem;
+  }
+
+  body {
+    background-size: auto 100%;
+    background-position: center top;
+    background-attachment: scroll;
+  }
+}
+
+@media (min-width: 1600px) {
+  :root {
+    --nav-h: 88px;
+  }
+
+  .navbar {
+    padding-left: 80px;
+    padding-right: 80px;
+  }
+
+  .hero h1 {
+    font-size: 6.2rem;
+  }
+}
+
+/* ==========================================================================
+   Team AI — navbar.css  (standalone)
+   Contains everything the navbar needs: colours, base styles, the links,
+   the user dropdown, hover/press effects, mobile menu.
+   ========================================================================== */
+
+/* Colours & tokens (change --blue / --navy to restyle the whole navbar) */
+
+/* Base */
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.container {
+  width: min(1160px, 92%);
+  margin: auto;
+}
+
+
+/* ===== Navbar ===== */
+
+.site-header {
+  --hover-bg: #e8f3fd;
+  /* the shade used for hover / press / active items */
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  height: 76px;
+  background: rgba(255, 255, 255, .8);
+  border-bottom: 1px solid rgba(218, 235, 248, .7);
+  backdrop-filter: blur(14px);
+}
+
+.site-header {
+  transition: background .3s, box-shadow .3s, height .3s;
+}
+
+.site-header.is-scrolled {
+  background: rgba(255, 255, 255, .94);
+  box-shadow: 0 8px 26px #294d7016;
+}
+
+.navbar {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+}
+
+.brand-logo {
+  height: 46px;
+  width: auto;
+}
+
+.nav-links {
+  display: flex;
+  gap: 6px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.nav-links a {
+  padding: 9px 14px;
+  border-radius: 9px;
+  transition: color .2s, background .2s;
+}
+
+.nav-links a:hover {
+  color: var(--blue);
+  background: var(--hover-bg);
+}
+
+/* same look as the active (Home) item */
+.nav-links .active {
+  color: var(--blue);
+  background: var(--hover-bg);
+  font-weight: 600;
+}
+
+.menu-toggle {
+  display: none;
+  border: 0;
+  background: none;
+  color: var(--navy);
+  font-size: 26px;
+  cursor: pointer;
+}
+
+/* User menu */
+.user-menu {
+  position: relative;
+}
+
+.user-menu[hidden] {
+  display: none;
+}
+
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  padding: 6px 10px;
+  border-radius: 30px;
+  transition: background .2s;
+  font: 600 15px Inter, Arial, sans-serif;
+  color: var(--navy);
+}
+
+.profile:hover {
+  background: var(--hover-bg);
+}
+
+.profile .chev {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform .2s;
+}
+
+.profile[aria-expanded="true"] .chev {
+  transform: rotate(180deg);
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #31b7e8, #8c4be7);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.avatar.big {
+  width: 52px;
+  height: 52px;
+  font-size: 18px;
+  flex: none;
+}
+
+.dropdown {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  width: 260px;
+  z-index: 30;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 10px;
+  box-shadow: 0 18px 40px #294d7026;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px);
+  transition: .18s;
+}
+
+.dropdown.open {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+.dd-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 8px 12px;
+}
+
+.dd-head strong {
+  display: block;
+  font-size: 16px;
+  color: var(--navy);
+}
+
+.dd-head small {
+  display: block;
+  margin-top: 2px;
+  font-size: 12.5px;
+  color: var(--muted);
+  word-break: break-all;
+}
+
+.dd-sep {
+  height: 1px;
+  margin: 4px 6px;
+  background: #e8eef5;
+}
+
+.dropdown a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 11px 10px;
+  border-radius: 10px;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--navy);
+  transition: background .15s;
+}
+
+.dropdown a:hover {
+  background: var(--hover-bg);
+}
+
+/* same shade as the menu */
+.dropdown a svg {
+  transition: color .15s;
+}
+
+.dropdown a:not(.logout):hover svg {
+  color: var(--blue);
+}
+
+.dropdown svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  fill: currentColor;
+}
+
+.dropdown svg .o {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.dropdown a.logout {
+  color: #e5484d;
+}
+
+.dropdown a.logout:hover {
+  background: #fdecec;
+}
+
+
+/* Light touch/press feedback (phones have no real hover, so :active/:focus-visible are used too) */
+.nav-links a,
+.dropdown a,
+.profile {
+  -webkit-tap-highlight-color: rgba(43, 155, 224, .12);
+}
+
+.nav-links a:active,
+.nav-links a:focus-visible {
+  color: var(--blue);
+  background: var(--hover-bg);
+  outline: none;
+}
+
+.dropdown a:active,
+.dropdown a:focus-visible {
+  background: var(--hover-bg);
+  outline: none;
+}
+
+.dropdown a.logout:active,
+.dropdown a.logout:focus-visible {
+  background: #fdecec;
+}
+
+.profile:active {
+  background: var(--hover-bg);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .nav-links {
+    gap: 2px;
+    font-size: 14px;
+  }
+
+  .nav-links a {
+    padding: 9px 10px;
+  }
+}
+
+@media (max-width: 640px) {
+  .site-header {
+    height: 66px;
+  }
+
+  .brand-logo {
+    height: 38px;
+  }
+
+  .menu-toggle {
+    display: block;
+    margin-left: auto;
+  }
+
+  .profile .profile-name {
+    display: none;
+  }
+
+  .dropdown {
+    right: -6px;
+    width: min(260px, 86vw);
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 64px;
+    left: 4%;
+    right: 4%;
+    flex-direction: column;
+    gap: 4px;
+    padding: 14px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    box-shadow: 0 12px 25px #294d701a;
+    font-size: 16px;
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .nav-links a {
+    padding: 12px 14px;
+    border-radius: 10px;
+  }
+}
