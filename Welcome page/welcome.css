@@ -1,30 +1,24 @@
+/* =========================================================
+   Team AI — Welcome page · welcome.css
+   Sections: 1 Tokens · 2 Base · 3 Navbar · 4 Hero
+             5 Animations · 6 Responsive
+   ========================================================= */
+
+/* 1. Tokens ------------------------------------------------ */
 :root {
-  --navy: #0f2a6b;
-  --text-muted: #4a5a86;
-  --blue: #2563eb;
-  --cyan: #16a8f0;
-  --purple: #a855f7;
-  --pink: #e879f9;
-  --grad: linear-gradient(90deg,
-      #0ab4ff 0%,
-      #3b82f6 45%,
-      #a855f7 100%);
-  --nav-h: 76px;
-  --navy: #12366f;
-  /* headings */
-  --text: #3a5174;
-  /* body text */
-  --muted: #566b8a;
-  /* secondary text (WCAG AA on white) */
+  --navy: #12366f;          /* headings */
+  --text: #3a5174;          /* body text */
+  --text-muted: #4a5a86;    /* hero subtitle */
+  --muted: #566b8a;         /* secondary text (WCAG AA on white) */
   --blue: #2b9be0;
-  --purple: #9147e9;
+  --pink: #e879f9;
   --line: #e5eff8;
-  --bg: #f4faff;
-  --gradient: linear-gradient(105deg, #35a9e8, #9146e8);
-  --radius: 16px;
+  --grad: linear-gradient(90deg, #0ab4ff 0%, #3b82f6 45%, #a855f7 100%);
   --ease: cubic-bezier(.2, .7, .2, 1);
+  --nav-h: 76px;            /* header height, also used to size the hero */
 }
 
+/* 2. Base -------------------------------------------------- */
 * {
   box-sizing: border-box;
   margin: 0;
@@ -36,229 +30,17 @@ html {
 }
 
 body {
-  font-family: "Inter", system-ui, -apple-system,
-    "Segoe UI", Roboto, sans-serif;
-  background-image: url("./back.png");
-  background-size: cover;
-  background-position: center top;
-  background-repeat: no-repeat;
-  background-attachment: fixed;
-  height: 100vh;
+  min-height: 100vh;
+  min-height: 100svh;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: url("./back.png") center top / cover no-repeat fixed;
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 a {
   color: inherit;
   text-decoration: none;
-}
-
-button {
-  font: inherit;
-  cursor: pointer;
-  border: none;
-  background: none;
-}
-
-:focus-visible {
-  outline: 3px solid rgba(26, 115, 232, 0.45);
-  outline-offset: 3px;
-  border-radius: 8px;
-}
-
-.hero {
-  min-height: calc(100vh - var(--nav-h));
-  min-height: calc(100svh - var(--nav-h));
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding:
-    clamp(40px, 8vh, 96px) 20px clamp(60px, 10vh, 140px);
-}
-
-.hero h1 {
-  font-size: clamp(2.6rem, 7vw, 5.6rem);
-  font-weight: 800;
-  letter-spacing: -0.035em;
-  line-height: 1.05;
-  color: var(--navy);
-}
-
-.hero h1 .name {
-  background: var(--grad);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.hero h1 .name::after {
-  content: "!";
-  -webkit-text-fill-color: var(--pink);
-}
-
-.hero-subtitle {
-  margin-top: clamp(18px, 3vh, 28px);
-  font-size: clamp(1rem, 2vw, 1.2rem);
-  line-height: 1.6;
-  color: var(--text-muted);
-}
-
-.hero-subtitle span {
-  display: block;
-}
-
-.cta {
-  margin-top: clamp(32px, 5vh, 52px);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 14px;
-  padding: 18px 40px;
-  border-radius: 16px;
-  background: linear-gradient(90deg,
-      #0ab4ff 0%,
-      #3b82f6 50%,
-      #a855f7 100%);
-  color: #fff;
-  font-size: 1.1rem;
-  font-weight: 600;
-  box-shadow: 0 16px 36px rgba(96, 110, 250, 0.35);
-  transition:
-    transform 0.2s ease,
-    box-shadow 0.2s ease;
-}
-
-.cta:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 22px 44px rgba(96, 110, 250, 0.42);
-}
-
-.cta:active {
-  transform: translateY(0);
-}
-
-.cta-icon i {
-  border: 2px solid #fff;
-  border-radius: 3px;
-}
-
-.cta-arrow {
-  font-size: 1.2rem;
-  transition: transform 0.2s ease;
-}
-
-.cta:hover .cta-arrow {
-  transform: translateX(4px);
-}
-
-@media (max-width: 900px) {
-  .navbar {
-    padding: 15px 25px;
-  }
-
-  .nav-links {
-    gap: 15px;
-  }
-
-  .nav-links a {
-    font-size: 14px;
-  }
-
-  .logo {
-    font-size: 20px;
-  }
-}
-
-@media (max-width: 600px) {
-  :root {
-    --nav-h: 66px;
-  }
-
-  .navbar {
-    min-height: var(--nav-h);
-    padding: 12px 16px;
-    gap: 12px;
-  }
-
-  .logo {
-    font-size: 18px;
-  }
-
-  .nav-links {
-    gap: 10px;
-    flex-wrap: wrap;
-  }
-
-  .nav-links a {
-    font-size: 12px;
-    margin: 0;
-  }
-
-  .user-profile {
-    gap: 5px;
-    font-size: 12px;
-  }
-
-  .avatar {
-    padding: 8px;
-    font-size: 11px;
-  }
-
-  .hero h1 {
-    font-size: clamp(2.3rem, 10vw, 3.5rem);
-  }
-
-  .hero h1 .name::after {
-    content: "!";
-  }
-
-  .hero-subtitle span {
-    display: inline;
-  }
-
-  .cta {
-    width: 100%;
-    max-width: 340px;
-    padding: 16px 24px;
-    font-size: 1rem;
-  }
-
-  body {
-    background-size: auto 100%;
-    background-position: center top;
-    background-attachment: scroll;
-  }
-}
-
-@media (min-width: 1600px) {
-  :root {
-    --nav-h: 88px;
-  }
-
-  .navbar {
-    padding-left: 80px;
-    padding-right: 80px;
-  }
-
-  .hero h1 {
-    font-size: 6.2rem;
-  }
-}
-
-/* ==========================================================================
-   Team AI — navbar.css  (standalone)
-   Contains everything the navbar needs: colours, base styles, the links,
-   the user dropdown, hover/press effects, mobile menu.
-   ========================================================================== */
-
-/* Colours & tokens (change --blue / --navy to restyle the whole navbar) */
-
-/* Base */
-a {
-  text-decoration: none;
-  color: inherit;
 }
 
 img {
@@ -266,28 +48,34 @@ img {
   display: block;
 }
 
+button {
+  font: inherit;
+  cursor: pointer;
+  border: 0;
+  background: none;
+}
+
+:focus-visible {
+  outline: 3px solid rgba(26, 115, 232, .45);
+  outline-offset: 3px;
+}
+
 .container {
   width: min(1160px, 92%);
   margin: auto;
 }
 
-
-/* ===== Navbar ===== */
-
+/* 3. Navbar ------------------------------------------------ */
 .site-header {
-  --hover-bg: #e8f3fd;
-  /* the shade used for hover / press / active items */
+  --hover-bg: #e8f3fd;       /* shade used for hover / press / active items */
   position: sticky;
   top: 0;
   z-index: 10;
-  height: 76px;
+  height: var(--nav-h);
   background: rgba(255, 255, 255, .8);
   border-bottom: 1px solid rgba(218, 235, 248, .7);
   backdrop-filter: blur(14px);
-}
-
-.site-header {
-  transition: background .3s, box-shadow .3s, height .3s;
+  transition: background .3s, box-shadow .3s;
 }
 
 .site-header.is-scrolled {
@@ -327,25 +115,27 @@ img {
   transition: color .2s, background .2s;
 }
 
-.nav-links a:hover {
+/* hover, press, keyboard focus and the current page share one look */
+.nav-links a:hover,
+.nav-links a:active,
+.nav-links a:focus-visible,
+.nav-links .active {
   color: var(--blue);
   background: var(--hover-bg);
 }
 
-/* same look as the active (Home) item */
+.nav-links a:focus-visible {
+  outline: none;
+}
+
 .nav-links .active {
-  color: var(--blue);
-  background: var(--hover-bg);
   font-weight: 600;
 }
 
 .menu-toggle {
   display: none;
-  border: 0;
-  background: none;
   color: var(--navy);
   font-size: 26px;
-  cursor: pointer;
 }
 
 /* User menu */
@@ -361,17 +151,15 @@ img {
   display: flex;
   align-items: center;
   gap: 9px;
-  border: 0;
-  background: none;
-  cursor: pointer;
   padding: 6px 10px;
   border-radius: 30px;
-  transition: background .2s;
-  font: 600 15px Inter, Arial, sans-serif;
   color: var(--navy);
+  font: 600 15px Inter, Arial, sans-serif;
+  transition: background .2s;
 }
 
-.profile:hover {
+.profile:hover,
+.profile:active {
   background: var(--hover-bg);
 }
 
@@ -413,12 +201,12 @@ img {
   position: absolute;
   top: calc(100% + 12px);
   right: 0;
-  width: 260px;
   z-index: 30;
+  width: 260px;
+  padding: 10px;
   background: #fff;
   border: 1px solid var(--line);
   border-radius: 16px;
-  padding: 10px;
   box-shadow: 0 18px 40px #294d7026;
   opacity: 0;
   visibility: hidden;
@@ -465,23 +253,17 @@ img {
   gap: 14px;
   padding: 11px 10px;
   border-radius: 10px;
+  color: var(--navy);
   font-size: 14.5px;
   font-weight: 600;
-  color: var(--navy);
   transition: background .15s;
 }
 
-.dropdown a:hover {
+.dropdown a:hover,
+.dropdown a:active,
+.dropdown a:focus-visible {
   background: var(--hover-bg);
-}
-
-/* same shade as the menu */
-.dropdown a svg {
-  transition: color .15s;
-}
-
-.dropdown a:not(.logout):hover svg {
-  color: var(--blue);
+  outline: none;
 }
 
 .dropdown svg {
@@ -489,6 +271,11 @@ img {
   height: 20px;
   flex: none;
   fill: currentColor;
+  transition: color .15s;
+}
+
+.dropdown a:not(.logout):hover svg {
+  color: var(--blue);
 }
 
 .dropdown svg .o {
@@ -503,41 +290,171 @@ img {
   color: #e5484d;
 }
 
-.dropdown a.logout:hover {
+.dropdown a.logout:hover,
+.dropdown a.logout:active,
+.dropdown a.logout:focus-visible {
   background: #fdecec;
 }
 
-
-/* Light touch/press feedback (phones have no real hover, so :active/:focus-visible are used too) */
+/* phones have no real hover, so give taps a light highlight */
 .nav-links a,
 .dropdown a,
 .profile {
   -webkit-tap-highlight-color: rgba(43, 155, 224, .12);
 }
 
-.nav-links a:active,
-.nav-links a:focus-visible {
-  color: var(--blue);
-  background: var(--hover-bg);
-  outline: none;
+/* 4. Hero -------------------------------------------------- */
+.hero {
+  min-height: calc(100vh - var(--nav-h));
+  min-height: calc(100svh - var(--nav-h));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: clamp(40px, 8vh, 96px) 20px clamp(60px, 10vh, 140px);
 }
 
-.dropdown a:active,
-.dropdown a:focus-visible {
-  background: var(--hover-bg);
-  outline: none;
+.hero h1 {
+  font-size: clamp(2.6rem, 7vw, 5.6rem);
+  font-weight: 800;
+  letter-spacing: -.035em;
+  line-height: 1.05;
+  color: var(--navy);
 }
 
-.dropdown a.logout:active,
-.dropdown a.logout:focus-visible {
-  background: #fdecec;
+.hero h1 .name {
+  background: var(--grad);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
-.profile:active {
-  background: var(--hover-bg);
+.hero h1 .name::after {
+  content: "!";
+  -webkit-text-fill-color: var(--pink);
 }
 
-/* Responsive */
+.hero-subtitle {
+  margin-top: clamp(18px, 3vh, 28px);
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.hero-subtitle span {
+  display: block;
+}
+
+.cta {
+  margin-top: clamp(32px, 5vh, 52px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 18px 40px;
+  border-radius: 16px;
+  background: var(--grad);
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 600;
+  box-shadow: 0 16px 36px rgba(96, 110, 250, .35);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 22px 44px rgba(96, 110, 250, .42);
+}
+
+.cta:active {
+  transform: translateY(0);
+}
+
+.cta-arrow {
+  font-size: 1.2rem;
+  transition: transform .2s ease;
+}
+
+.cta:hover .cta-arrow {
+  transform: translateX(4px);
+}
+
+/* 5. Animations -------------------------------------------- */
+/* Everything plays once when the page loads. "backwards" keeps each element hidden
+   during its delay and hands control back afterwards, so the hover effects above still work. */
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-100%); }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(32px); }
+}
+
+@keyframes zoomIn {
+  from { opacity: 0; transform: translateY(24px) scale(.9); }
+}
+
+@keyframes shimmer {
+  to { background-position: 100% center; }
+}
+
+@keyframes nudge {
+  50% { transform: translateX(5px); }
+}
+
+.site-header {
+  animation: slideDown .7s var(--ease) backwards;
+}
+
+.hero h1 {
+  animation: fadeUp .9s var(--ease) .15s backwards;
+}
+
+.hero-subtitle span:nth-child(1) {
+  animation: fadeUp .8s var(--ease) .45s backwards;
+}
+
+.hero-subtitle span:nth-child(2) {
+  animation: fadeUp .8s var(--ease) .6s backwards;
+}
+
+.cta {
+  animation: zoomIn .8s var(--ease) .85s backwards;
+}
+
+/* the name's gradient slowly slides back and forth */
+.hero h1 .name {
+  animation: shimmer 4s ease-in-out 1s infinite alternate;
+}
+
+/* the arrow gently invites a click until the button is hovered */
+.cta:not(:hover) .cta-arrow {
+  animation: nudge 1.8s ease-in-out 1.8s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* 6. Responsive (largest → smallest) ----------------------- */
+@media (min-width: 1600px) {
+  :root {
+    --nav-h: 88px;
+  }
+
+  .hero h1 {
+    font-size: 6.2rem;
+  }
+}
+
 @media (max-width: 900px) {
   .nav-links {
     gap: 2px;
@@ -549,9 +466,10 @@ img {
   }
 }
 
+/* Mobile navbar */
 @media (max-width: 640px) {
-  .site-header {
-    height: 66px;
+  :root {
+    --nav-h: 66px;
   }
 
   .brand-logo {
@@ -595,5 +513,27 @@ img {
   .nav-links a {
     padding: 12px 14px;
     border-radius: 10px;
+  }
+}
+
+@media (max-width: 600px) {
+  body {
+    background-size: auto 100%;
+    background-attachment: scroll;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.3rem, 10vw, 3.5rem);
+  }
+
+  .hero-subtitle span {
+    display: inline;
+  }
+
+  .cta {
+    width: 100%;
+    max-width: 340px;
+    padding: 16px 24px;
+    font-size: 1rem;
   }
 }
