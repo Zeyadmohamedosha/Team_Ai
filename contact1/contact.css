@@ -1,10 +1,4 @@
-/* =========================================================
-   Team AI — Contact page · index.css
-   Sections: 1 Tokens · 2 Base · 3 Navbar · 4 About (hero)
-             5 Contact cards · 6 FAQ · 7 Footer · 8 Animations · 9 Responsive
-   ========================================================= */
 
-/* 1. Tokens ------------------------------------------------ */
 :root {
   /* change the hero background image here (path or full URL) */
   --bg-image: url("contact0.png");
