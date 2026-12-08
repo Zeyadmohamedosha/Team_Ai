@@ -1,0 +1,93 @@
+/* ==========================================================================
+   Team AI — navbar.css
+   Logo, navigation links, user dropdown menu (with hover effects), mobile menu
+   ========================================================================== */
+
+.site-header {
+  --hover-bg: #e8f3fd;   /* the shade used for hover / press / active items */
+  position: sticky; top: 0; z-index: 10; height: 76px;
+  background: rgba(255, 255, 255, .8);
+  border-bottom: 1px solid rgba(218, 235, 248, .7);
+  backdrop-filter: blur(14px);
+}
+.site-header { transition: background .3s, box-shadow .3s, height .3s; }
+.site-header.is-scrolled { background: rgba(255, 255, 255, .94); box-shadow: 0 8px 26px #294d7016; }
+.navbar { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.brand { display: inline-flex; align-items: center; }
+.brand-logo { height: 46px; width: auto; }
+.nav-links { display: flex; gap: 6px; font-size: 15px; font-weight: 500; color: var(--text); }
+.nav-links a { padding: 9px 14px; border-radius: 9px; transition: color .2s, background .2s; }
+.nav-links a:hover { color: var(--blue); background: var(--hover-bg); }   /* same look as the active (Home) item */
+.nav-links .active { color: var(--blue); background: var(--hover-bg); font-weight: 600; }
+.menu-toggle { display: none; border: 0; background: none; color: var(--navy); font-size: 26px; cursor: pointer; }
+
+/* User menu */
+.user-menu { position: relative; }
+.user-menu[hidden] { display: none; }
+.profile {
+  display: flex; align-items: center; gap: 9px; border: 0; background: none; cursor: pointer;
+  padding: 6px 10px; border-radius: 30px; transition: background .2s;
+  font: 600 15px Inter, Arial, sans-serif; color: var(--navy);
+}
+.profile:hover { background: var(--hover-bg); }
+.profile .chev {
+  width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.6;
+  stroke-linecap: round; stroke-linejoin: round; transition: transform .2s;
+}
+.profile[aria-expanded="true"] .chev { transform: rotate(180deg); }
+.avatar {
+  display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%;
+  background: linear-gradient(135deg, #31b7e8, #8c4be7); color: #fff; font-size: 12px; font-weight: 700;
+}
+.avatar.big { width: 52px; height: 52px; font-size: 18px; flex: none; }
+.dropdown {
+  position: absolute; top: calc(100% + 12px); right: 0; width: 260px; z-index: 30;
+  background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 10px;
+  box-shadow: 0 18px 40px #294d7026;
+  opacity: 0; visibility: hidden; transform: translateY(-6px); transition: .18s;
+}
+.dropdown.open { opacity: 1; visibility: visible; transform: none; }
+.dd-head { display: flex; align-items: center; gap: 12px; padding: 8px 8px 12px; }
+.dd-head strong { display: block; font-size: 16px; color: var(--navy); }
+.dd-head small { display: block; margin-top: 2px; font-size: 12.5px; color: var(--muted); word-break: break-all; }
+.dd-sep { height: 1px; margin: 4px 6px; background: #e8eef5; }
+.dropdown a {
+  display: flex; align-items: center; gap: 14px; padding: 11px 10px; border-radius: 10px;
+  font-size: 14.5px; font-weight: 600; color: var(--navy); transition: background .15s;
+}
+.dropdown a:hover { background: var(--hover-bg); }                 /* same shade as the menu */
+.dropdown a svg { transition: color .15s; }
+.dropdown a:not(.logout):hover svg { color: var(--blue); }
+.dropdown svg { width: 20px; height: 20px; flex: none; fill: currentColor; }
+.dropdown svg .o { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.dropdown a.logout { color: #e5484d; }
+.dropdown a.logout:hover { background: #fdecec; }
+
+
+/* Light touch/press feedback (phones have no real hover, so :active/:focus-visible are used too) */
+.nav-links a, .dropdown a, .profile, .footer-col a, .socials a { -webkit-tap-highlight-color: rgba(43, 155, 224, .12); }
+.nav-links a:active, .nav-links a:focus-visible { color: var(--blue); background: var(--hover-bg); outline: none; }
+.dropdown a:active, .dropdown a:focus-visible { background: var(--hover-bg); outline: none; }
+.dropdown a.logout:active, .dropdown a.logout:focus-visible { background: #fdecec; }
+.profile:active { background: var(--hover-bg); }
+
+/* Responsive */
+@media (max-width: 900px) {
+  .nav-links { gap: 2px; font-size: 14px; }
+  .nav-links a { padding: 9px 10px; }
+}
+@media (max-width: 640px) {
+  .site-header { height: 66px; }
+  .brand-logo { height: 38px; }
+  .menu-toggle { display: block; margin-left: auto; }
+  .profile .profile-name { display: none; }
+  .dropdown { right: -6px; width: min(260px, 86vw); }
+  .nav-links {
+    display: none; position: absolute; top: 64px; left: 4%; right: 4%;
+    flex-direction: column; gap: 4px; padding: 14px;
+    background: #fff; border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 12px 25px #294d701a;
+    font-size: 16px;
+  }
+  .nav-links.open { display: flex; }
+  .nav-links a { padding: 12px 14px; border-radius: 10px; }
+}
