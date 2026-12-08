@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Help Center | Team AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<!-- نضيف كلاس js بدري عشان العناصر ما تلمعش قبل الانيميشن -->
+<script>document.documentElement.classList.add("js");</script>
+<!-- مكتبة Font Awesome للأيقونات -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="help.css">
+</head>
+<body id="top">
+<header class="site-header" id="top">
+    <nav class="navbar container" aria-label="Main navigation">
+        <a class="brand" href="#home" aria-label="Team AI home">
+            <img class="brand-logo" src="logo.png" alt="Team AI" width="118" height="46">
+        </a>
+        <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+        <div class="nav-links">
+            <a href="../Home/Team-AI/home.html">Home</a>
+            <a href="#tools">Tools</a>
+            <a href="">About</a>
+            <a href="../team/team.html">Team</a>
+            <a href="../contact1/contact.html">Contact</a>
+        </div>
+        <div class="user-menu" id="userMenu">
+            <button class="profile" id="profileBtn" aria-haspopup="true" aria-expanded="false">
+                <span class="avatar" data-user-initials>ZA</span>
+                <span class="profile-name" data-user-name>Zeyad</span>
+                <svg class="chev" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M6 9l6 6 6-6" />
+                </svg>
+            </button>
+            <div class="dropdown" id="profileDropdown" role="menu">
+                <div class="dd-head">
+                    <span class="avatar big" data-user-initials>ZA</span>
+                    <div>
+                        <strong data-user-name>Zeyad</strong>
+                        <small data-user-email>zeyad@example.com</small>
+                    </div>
+                </div>
+                <div class="dd-sep"></div>
+                <a role="menuitem" href="#profile">
+                    <i class="fa-regular fa-user" aria-hidden="true"></i>My Profile
+                </a>
+                <a role="menuitem" href="">
+                    <i class="fa-solid fa-circle-plus" aria-hidden="true"></i>Add Task
+                </a>
+                <a role="menuitem" href="#contact">
+                    <i class="fa-regular fa-circle-question" aria-hidden="true"></i>Help &amp; Support
+                </a>
+                <div class="dd-sep"></div>
+                <a role="menuitem" href="#" class="logout" id="logoutBtn">
+                    <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i>Logout
+                </a>
+            </div>
+        </div>
+    </nav>
+</header>
+<div class="scroll-progress" aria-hidden="true"></div>
+<section class="hero">
+    <div class="hero-icon" data-reveal="pop" aria-hidden="true">
+        <i class="fa-solid fa-headset"></i>
+    </div>
+    <h1 data-reveal>Help <span>Center</span></h1>
+    <p data-reveal>Find quick answers to your questions and get the most out of Team AI.</p>
+</section>
+<main class="wrap">
+    <aside class="side" data-reveal="left">
+        <i class="fa-solid fa-book-open book" aria-hidden="true"></i>
+        <h2>Can’t find what you’re looking for?</h2>
+        <p>Feel free to contact us through our <a href="../contact1/contact.html">Contact</a> page.</p>
+        <a class="btn" href="../contact1/contact.html">
+            <i class="fa-regular fa-envelope"></i>
+            Go to Contact
+        </a>
+    </aside>
+    <!-- الأسئلة هتتحط هنا بالجافاسكريبت -->
+    <ul class="faq" id="faq"></ul>
+</main>
+<footer class="footer">
+    <div class="footer-top">
+        <!-- العمود 1: اللوجو والوصف -->
+        <div class="footer-col brand-col" data-reveal>
+            <div class="logo"><img src="logo.png" width="200" alt="Team AI"></div>
+            <p class="brand-desc">A smart and powerful platform that brings all AI tools you need in one place.
+                Simple, fast, and secure.</p>
+            <div class="footer-email">
+                <i class="fa-regular fa-envelope" aria-hidden="true"></i> teamai@gmail.com
+            </div>
+            <div class="footer-socials">
+                <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a>
+                <a href="#" aria-label="X (Twitter)"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a>
+                <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
+                <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+            </div>
+        </div>
+        <!-- العمود 2: روابط سريعة -->
+        <div class="footer-col" data-reveal>
+            <h4>Quick Links</h4>
+            <ul>
+                <li><a href="Home/Team-AI/home.html"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i>Home</a></li>
+                <li><a href="Home/Team-AI/home.html#tools"><i class="fa-solid fa-chevron-right"aria-hidden="true"></i> Tools</a></li>
+                <li><a href="Home/Team-AI/home.html#about"><i class="fa-solid fa-chevron-right"aria-hidden="true"></i> About</a></li>
+                <li><a href="team/team.html"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i> Team</a></li>
+                <li><a href=""><i class="fa-solid fa-chevron-right" aria-hidden="true"></i>Contact</a></li>
+            </ul>
+        </div>
+        <!-- العمود 3: الأدوات -->
+        <div class="footer-col" data-reveal>
+            <h4>AI Tools</h4>
+            <ul class="tools-list">
+                <li><a href="#">AI Chat Assistant</a></li>
+                <li><a href="#">Speech To Text</a></li>
+                <li><a href="#">Text To Speech</a></li>
+                <li><a href="#">Text To Image</a></li>
+                <li><a href="#">Image To Text</a></li>
+                <li><a href="#">Background Remover</a></li>
+                <li><a href="#">QR Code Generator</a></li>
+                <li><a href="#">AI Translation</a></li>
+            </ul>
+        </div>
+        <!-- العمود 4: النشرة البريدية -->
+        <div class="footer-col newsletter-col" data-reveal>
+            <h4>Stay Connected</h4>
+            <p>Subscribe to our newsletter to get the latest updates and news.</p>
+            <form class="newsletter-form">
+                <input type="email" placeholder="Enter your email" aria-label="Email address" required>
+                <button type="submit"><i class="fa-regular fa-paper-plane" aria-hidden="true"></i>
+                    Subscribe</button>
+            </form>
+        </div>
+    </div>
+    <!-- الشريط السفلي -->
+    <div class="footer-bottom" data-reveal="fade">
+        <p>© 2026 AI Platform. All rights reserved.</p>
+        <div class="bottom-links">
+            <a href="#">Terms Of Service</a>
+            <span aria-hidden="true">|</span>
+            <a href="#">Privacy Policy</a>
+            <span aria-hidden="true">|</span>
+            <a href="#">Cookie Policy</a>
+        </div>
+        <a href="#top" class="back-to-top">
+            <span class="arrow-circle"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></span> Back to top
+        </a>
+    </div>
+</footer>
+<script src="help.js">
+</script>
+</body>
+</html>
