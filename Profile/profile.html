@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Profile | Team AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="profile.css">
+  <style>
+    /* no side menu: one centred column */
+    .profile-side { display: none; }
+    .profile-page { grid-template-columns: minmax(0, 1fr); width: min(920px, 92%); }
+  </style>
+</head>
+<body>
+
+  <!-- ===== PROFILE PAGE (put your navbar above and your footer below) ===== -->
+  <main class="profile-page container">
+
+    <!-- ===== Side menu ===== -->
+    <aside class="profile-side">
+      <nav aria-label="Account">
+        <a class="side-link active" href="profile.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4.2"/><path d="M3.5 21c.4-4.6 4-7 8.5-7s8.1 2.4 8.5 7z"/></svg>My Profile</a>
+        <a class="side-link" href="#settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Account Settings</a>
+        <a class="side-link" href="#dashboard"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="12" width="4" height="9" rx="1"/><rect x="10" y="7" width="4" height="14" rx="1"/><rect x="17" y="3" width="4" height="18" rx="1"/></svg>My Dashboard</a>
+        <a class="side-link" href="#help"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14v-2a9 9 0 0118 0v2"/><path d="M21 15a2 2 0 01-2 2h-1v-5h1a2 2 0 012 2zM3 15a2 2 0 002 2h1v-5H5a2 2 0 00-2 2z"/><path d="M18 17v1a3 3 0 01-3 3h-3"/></svg>Help &amp; Support</a>
+        <div class="side-sep"></div>
+        <a class="side-link logout" href="#" id="sideLogout"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H6a2 2 0 00-2 2v12a2 2 0 002 2h4"/><path d="M16 8l4 4-4 4M20 12H9"/></svg>Logout</a>
+      </nav>
+    </aside>
+
+    <!-- ===== Profile card ===== -->
+    <section class="profile-card" aria-labelledby="profileTitle">
+      <header class="profile-head">
+        <span class="head-bar" aria-hidden="true"></span>
+        <div>
+          <h1 id="profileTitle">My Profile</h1>
+          <p>Manage your personal information</p>
+        </div>
+      </header>
+
+      <div class="profile-body">
+
+        <!-- photo -->
+        <div class="photo-card">
+          <div class="photo-wrap">
+            <div class="photo-avatar" id="photoAvatar" data-user-initials>ZA</div>
+            <label class="photo-edit" for="photoInput" title="Change photo" aria-label="Change photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 013 3L7 19l-4 1 1-4z"/></svg></label>
+          </div>
+          <h2 id="cardName">Zeyad</h2>
+          <p class="card-bio" id="cardBio">Add a short bio so people know you.</p>
+          <div class="photo-sep"></div>
+          <input type="file" id="photoInput" accept="image/*" hidden>
+          <label class="btn-photo" for="photoInput"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>Change Photo</label>
+          <button type="button" class="remove-photo" id="removePhoto" hidden>Remove photo</button>
+          <p class="photo-error" id="photoError" role="alert"></p>
+        </div>
+
+        <!-- form -->
+        <form class="profile-form" id="profileForm" novalidate>
+          <div class="field-row">
+            <span class="field-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4.2"/><path d="M3.5 21c.4-4.6 4-7 8.5-7s8.1 2.4 8.5 7z"/></svg></span>
+            <div class="field-body">
+              <label for="fullName">Full Name</label>
+              <input class="input" id="fullName" name="name" type="text" autocomplete="name" maxlength="60" required>
+              <p class="hint" id="nameHint">You can update your name anytime.</p>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <span class="field-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
+            <div class="field-body">
+              <label for="email">Email Address</label>
+              <div class="input-lock">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>
+                <input class="input" id="email" name="email" type="email" readonly aria-describedby="emailHint">
+              </div>
+              <p class="hint" id="emailHint">Your email address is used to sign in and cannot be changed here.</p>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <span class="field-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5.5"/><path d="M12 7.6v.01"/></svg></span>
+            <div class="field-body">
+              <label for="bio">Bio (Optional)</label>
+              <textarea class="input" id="bio" name="bio" rows="3" maxlength="200" placeholder="A passionate learner in AI and web development."></textarea>
+              <p class="hint hint-split"><span>Tell us a little about yourself.</span><span id="bioCount">0/200</span></p>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button class="btn btn-primary btn-save" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg>Save Changes</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <!-- ===== END PROFILE PAGE ===== -->
+
+  <script src="profile.js"></script>
+</body>
+</html>
