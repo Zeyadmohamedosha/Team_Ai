@@ -163,12 +163,7 @@ img {
 
 .profile .chev {
   width: 14px;
-  height: 14px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2.6;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+  font-size: 12px; text-align: center;
   transition: transform .2s;
 }
 
@@ -262,27 +257,18 @@ img {
 }
 
 /* same shade as the menu */
-.dropdown a svg {
+.dropdown a i {
   transition: color .15s;
 }
 
-.dropdown a:not(.logout):hover svg {
+.dropdown a:not(.logout):hover i {
   color: var(--blue);
 }
 
-.dropdown svg {
-  width: 20px;
-  height: 20px;
+.dropdown i {
+  width: 20px; text-align: center;
+  font-size: 17px;
   flex: none;
-  fill: currentColor;
-}
-
-.dropdown svg .o {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2.2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
 }
 
 .dropdown a.logout {

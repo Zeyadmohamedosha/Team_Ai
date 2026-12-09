@@ -11,7 +11,6 @@
 <script>document.documentElement.classList.add("js");</script>
 <!-- مكتبة Font Awesome للأيقونات -->
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-<link rel="stylesheet" href="../shared/navbar.css">
 <link rel="stylesheet" href="help.css">
 </head>
 <body id="top">
@@ -30,23 +29,23 @@
         </div>
         <div class="user-menu" id="userMenu">
             <button class="profile" id="profileBtn" aria-haspopup="true" aria-expanded="false">
-                <span class="avatar" data-user-initials>ZM</span>
-                <span class="profile-name" data-user-name>Zeyad Mohamed</span>
+                <span class="avatar" data-user-initials>ZA</span>
+                <span class="profile-name" data-user-name>Zeyad</span>
                 <i class="fa-solid fa-chevron-down chev" aria-hidden="true"></i>
             </button>
             <div class="dropdown" id="profileDropdown" role="menu">
                 <div class="dd-head">
-                    <span class="avatar big" data-user-initials>ZM</span>
+                    <span class="avatar big" data-user-initials>ZA</span>
                     <div>
-                        <strong data-user-name>Zeyad Mohamed</strong>
+                        <strong data-user-name>Zeyad</strong>
                         <small data-user-email>zeyad@example.com</small>
                     </div>
                 </div>
                 <div class="dd-sep"></div>
-                <a role="menuitem" href="/Profile/profile.html">
+                <a role="menuitem" href="../Profile/profile.html">
                     <i class="fa-regular fa-user" aria-hidden="true"></i>My Profile
                 </a>
-                <a role="menuitem" href="/add task/add_task.html">
+                <a role="menuitem" href="../add task/add_task.html">
                     <i class="fa-solid fa-circle-plus" aria-hidden="true"></i>Add Task
                 </a>
                 <a role="menuitem" href="#contact">
@@ -149,9 +148,8 @@
         </a>
     </div>
 </footer>
-<script src="../shared/user.js"></script>
-  <script src="../shared/navbar.js"></script>
-  <script src="help.js">
+<script src="help.js">
 </script>
+  <script src="../shared/avatar.js"></script>
 </body>
 </html>

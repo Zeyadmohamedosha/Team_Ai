@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../shared/navbar.css">
   <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/navbar.css">
   <link rel="stylesheet" href="css/profile.css">
 </head>
 
@@ -24,23 +24,23 @@
       </a>
       <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
       <div class="nav-links">
-        <a href="/Home/Team-AI/home.html">Home</a>
+        <a href="../Home/Team-AI/home.html">Home</a>
         <a href="">Tools</a>
         <a href="">About</a>
-        <a href="/team/team.html">Team</a>
-        <a href="">Contact</a>
+        <a href="../team/team.html">Team</a>
+        <a href="../contact1/contact.html">Contact</a>
       </div>
       <div class="user-menu" id="userMenu">
         <button class="profile" id="profileBtn" aria-haspopup="true" aria-expanded="false">
-          <span class="avatar" data-user-initials>ZM</span>
-          <span class="profile-name" data-user-name>Zeyad Mohamed</span>
+          <span class="avatar" data-user-initials>ZA</span>
+          <span class="profile-name" data-user-name>Zeyad</span>
           <i class="fa-solid fa-chevron-down chev" aria-hidden="true"></i>
         </button>
         <div class="dropdown" id="profileDropdown" role="menu">
           <div class="dd-head">
-            <span class="avatar big" data-user-initials>ZM</span>
+            <span class="avatar big" data-user-initials>ZA</span>
             <div>
-              <strong data-user-name>Zeyad Mohamed</strong>
+              <strong data-user-name>Zeyad</strong>
               <small data-user-email>zeyad@example.com</small>
             </div>
           </div>
@@ -48,10 +48,10 @@
           <a role="menuitem" href="./profile.html">
             <i class="fa-regular fa-user" aria-hidden="true"></i>My Profile
           </a>
-          <a role="menuitem" href="/add task/add_task.html">
+          <a role="menuitem" href="../add task/add_task.html">
             <i class="fa-regular fa-square-plus" aria-hidden="true"></i> Daily tasks
           </a>
-          <a role="menuitem" href="/help/help.html">
+          <a role="menuitem" href="../help/help.html">
             <i class="fa-regular fa-circle-question" aria-hidden="true"></i>Help &amp; Support
           </a>
           <div class="dd-sep"></div>
@@ -81,10 +81,10 @@
         <!-- photo -->
         <div class="photo-card">
           <div class="photo-wrap">
-            <div class="photo-avatar" id="photoAvatar">ZM</div>
+            <div class="photo-avatar" id="photoAvatar">ZA</div>
             <label class="photo-edit" for="photoInput" title="Change photo" aria-label="Change photo"><i class="fa-solid fa-pen" aria-hidden="true"></i></label>
           </div>
-          <h2 id="cardName">Zeyad Mohamed</h2>
+          <h2 id="cardName">Zeyad</h2>
           <p class="card-bio" id="cardBio">Add a short bio so people know you.</p>
           <div class="photo-sep"></div>
           <input type="file" id="photoInput" accept="image/*" hidden>
@@ -138,8 +138,8 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <!-- ===== END PROFILE PAGE ===== -->
 
-  <script src="../shared/user.js"></script>
-  <script src="../shared/navbar.js"></script>
+  <script src="js/user.js"></script>
+  <script src="js/navbar.js"></script>
   <script src="js/profile.js"></script>
 </body>
 

@@ -12,7 +12,6 @@
         href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Inter:wght@400;500;600;700;800&display=swap"
         rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../shared/navbar.css">
     <link rel="stylesheet" href="add_task.css">
 </head>
 <body>
@@ -32,26 +31,26 @@
             </div>
             <div class="user-menu" id="userMenu">
                 <button class="profile" id="profileBtn" aria-haspopup="true" aria-expanded="false">
-                    <span class="avatar" data-user-initials>ZM</span>
-                    <span class="profile-name" data-user-name>Zeyad Mohamed</span>
+                    <span class="avatar" data-user-initials>ZA</span>
+                    <span class="profile-name" data-user-name>Zeyad</span>
                     <i class="fa-solid fa-chevron-down chev" aria-hidden="true"></i>
                 </button>
                 <div class="dropdown" id="profileDropdown" role="menu">
                     <div class="dd-head">
-                        <span class="avatar big" data-user-initials>ZM</span>
+                        <span class="avatar big" data-user-initials>ZA</span>
                         <div>
-                            <strong data-user-name>Zeyad Mohamed</strong>
+                            <strong data-user-name>Zeyad</strong>
                             <small data-user-email>zeyad@example.com</small>
                         </div>
                     </div>
                     <div class="dd-sep"></div>
-                    <a role="menuitem" href="/Profile/profile.html">
+                    <a role="menuitem" href="../Profile/profile.html">
                         <i class="fa-regular fa-user" aria-hidden="true"></i>My Profile
                     </a>
                     <a role="menuitem" href="/add task/add_task.html" >
                         <i class="fa-regular fa-square-plus" aria-hidden="true" ></i> Daily tasks
                     </a>
-                    <a role="menuitem" href="/help/help.html">
+                    <a role="menuitem" href="../help/help.html">
                         <i class="fa-regular fa-circle-question" aria-hidden="true"></i>Help &amp; Support
                     </a>
                     <div class="dd-sep"></div>
@@ -62,7 +61,7 @@
         </nav>
     </header>
     <!-- ===== END NAVBAR ===== -->
-      <section class="task-app" id="taskApp">
+  <section class="task-app" id="taskApp">
     <div class="ta-card">
       <div class="ta-header">
         <div class="ta-title-wrap">
@@ -107,8 +106,7 @@
       <div class="ta-empty" id="taEmpty"></div>
     </div>
   </section>
-    <script src="../shared/user.js"></script>
-  <script src="../shared/navbar.js"></script>
-  <script src="add_task.js"></script>
+    <script src="add_task.js"></script>
+  <script src="../shared/avatar.js"></script>
 </body>
 </html>

@@ -13,13 +13,15 @@
 <link rel="preload" as="image" href="images/hero.webp">
 <script>document.documentElement.classList.add("js")</script>
 <!-- style.css first: it holds the design tokens used by the other files -->
-<link rel="stylesheet" href="../../shared/navbar.css">
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/navbar.css">
 <link rel="stylesheet" href="css/header.css">
 </head>
 <body>
-<div>
+<!-- Each data-include slot is replaced by its file from /components (via fetch).
+      The HTML inside a slot is a fallback copy, used when the page is opened without a web server. -->
+<div data-include="components/navbar.html">
+  <!-- fallback copy of components/navbar.html (used when opened by double-click) -->
   <header class="site-header" id="top">
     <nav class="navbar container" aria-label="Main navigation">
       <a class="brand" href="#home" aria-label="Team AI home">
@@ -35,15 +37,15 @@
       </div>
       <div class="user-menu" id="userMenu">
         <button class="profile" id="profileBtn" aria-haspopup="true" aria-expanded="false">
-          <span class="avatar" data-user-initials>ZM</span>
-          <span class="profile-name" data-user-name>Zeyad Mohamed</span>
+          <span class="avatar" data-user-initials>ZA</span>
+          <span class="profile-name" data-user-name>Zeyad</span>
           <i class="fa-solid fa-chevron-down chev" aria-hidden="true"></i>
         </button>
         <div class="dropdown" id="profileDropdown" role="menu">
           <div class="dd-head">
-            <span class="avatar big" data-user-initials>ZM</span>
+            <span class="avatar big" data-user-initials>ZA</span>
             <div>
-              <strong data-user-name>Zeyad Mohamed</strong>
+              <strong data-user-name>Zeyad</strong>
               <small data-user-email>zeyad@example.com</small>
             </div>
           </div>
@@ -66,7 +68,8 @@
   </header>
 </div>
 <main>
-  <div>
+  <div data-include="components/header.html">
+    <!-- fallback copy of components/header.html (used when opened by double-click) -->
     <section class="hero" id="home">
       <div class="container hero-inner">
         <div class="hero-copy">
@@ -82,7 +85,8 @@
       </div>
     </section>
   </div>
-  <div>
+  <div data-include="components/features.html">
+    <!-- fallback copy of components/features.html (used when opened by double-click) -->
     <section class="feature-strip container" id="programs" data-stagger="6">
       <article class="feature"><span class="icon blue"><i class="fa-solid fa-bolt" aria-hidden="true"></i></span>
         <h3>Powerful &amp; Intelligent</h3>
@@ -110,7 +114,8 @@
       </article>
     </section>
   </div>
-  <div>
+  <div data-include="components/why-us.html">
+    <!-- fallback copy of components/why-us.html (used when opened by double-click) -->
     <section class="why-section section container" id="about">
       <div class="section-heading" data-reveal>
         <span class="eyebrow">BUILT AROUND YOU</span>
@@ -137,7 +142,8 @@
       </div>
     </section>
   </div>
-  <div>
+  <div data-include="components/tools.html">
+    <!-- fallback copy of components/tools.html (used when opened by double-click) -->
     <section class="tools-section section container" id="tools">
       <div class="section-heading" data-reveal>
         <span class="eyebrow">TOOLS PREVIEW</span>
@@ -250,8 +256,7 @@
     </a>
   </div>
 </footer>
-<script src="../../shared/user.js"></script>
-  <script src="../../shared/navbar.js"></script>
-  <script src="js/script.js"></script>
+<script src="js/script.js"></script>
+  <script src="../../shared/avatar.js"></script>
 </body>
 </html>
