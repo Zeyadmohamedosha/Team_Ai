@@ -5,13 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Team AI — Navbar</title>
     <link rel="icon" type="image/png" href="images/logo.png">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
         href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Inter:wght@400;500;600;700;800&display=swap"
         rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../shared/navbar.css">
     <link rel="stylesheet" href="add_task.css">
 </head>
 <body>
@@ -31,22 +32,20 @@
             </div>
             <div class="user-menu" id="userMenu">
                 <button class="profile" id="profileBtn" aria-haspopup="true" aria-expanded="false">
-                    <span class="avatar" data-user-initials>ZA</span>
-                    <span class="profile-name" data-user-name>Zeyad</span>
-                    <svg class="chev" viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M6 9l6 6 6-6" />
-                    </svg>
+                    <span class="avatar" data-user-initials>ZM</span>
+                    <span class="profile-name" data-user-name>Zeyad Mohamed</span>
+                    <i class="fa-solid fa-chevron-down chev" aria-hidden="true"></i>
                 </button>
                 <div class="dropdown" id="profileDropdown" role="menu">
                     <div class="dd-head">
-                        <span class="avatar big" data-user-initials>ZA</span>
+                        <span class="avatar big" data-user-initials>ZM</span>
                         <div>
-                            <strong data-user-name>Zeyad</strong>
+                            <strong data-user-name>Zeyad Mohamed</strong>
                             <small data-user-email>zeyad@example.com</small>
                         </div>
                     </div>
                     <div class="dd-sep"></div>
-                    <a role="menuitem" href="">
+                    <a role="menuitem" href="/Profile/profile.html">
                         <i class="fa-regular fa-user" aria-hidden="true"></i>My Profile
                     </a>
                     <a role="menuitem" href="/add task/add_task.html" >
@@ -63,87 +62,12 @@
         </nav>
     </header>
     <!-- ===== END NAVBAR ===== -->
-    <!-- <section class="task-app" id="taskApp">
-        <div class="ta-card">
-            <div class="ta-header">
-                <div class="ta-title-wrap">
-                    <div class="ta-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"
-                            stroke-linejoin="round">
-                            <rect x="4" y="3" width="16" height="18" rx="3" />
-                            <path d="M9 3h6v3H9z" />
-                            <polyline points="8 12 11 15 16 10" />
-                        </svg>
-                    </div>
-                    <div>
-                        <h1>نظام المهام</h1>
-                        <p>أضف مهامك اليومية ونظّمها بكل سهولة</p>
-                    </div>
-                </div>
-                <div class="ta-stats">
-                    <div class="ta-stat">
-                        <span id="taTotal">0</span>
-                        <small>الإجمالي</small>
-                    </div>
-                    <div class="ta-stat">
-                        <span id="taDone">0</span>
-                        <small>مكتمل</small>
-                    </div>
-                    <div class="ta-stat">
-                        <span id="taLeft">0</span>
-                        <small>متبقي</small>
-                    </div>
-                </div>
-            </div>
-            <div class="ta-form">
-                <div class="ta-field">
-                    <label for="taTitle">عنوان المهمة</label>
-                    <input type="text" id="taTitle" placeholder="اكتب عنوان المهمة هنا...">
-                </div>
-                <div class="ta-field">
-                    <label for="taDesc">تفاصيل المهمة</label>
-                    <input type="text" id="taDesc" placeholder="اكتب تفاصيل المهمة هنا...">
-                </div>
-                <button class="ta-btn ta-btn-primary" id="taSubmit">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-                        stroke-linecap="round">
-                        <line x1="12" y1="5" x2="12" y2="19" />
-                        <line x1="5" y1="12" x2="19" y2="12" />
-                    </svg>
-                    <span id="taSubmitText">إضافة مهمة</span>
-                </button>
-                <button class="ta-btn ta-btn-cancel" id="taCancel" hidden>إلغاء التعديل</button>
-            </div>
-            <div class="ta-search">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-                    <circle cx="11" cy="11" r="7" />
-                    <line x1="21" y1="21" x2="16.65" y2="16.65" />
-                </svg>
-                <input type="text" id="taSearch" placeholder="ابحث عن مهمة...">
-            </div>
-            <button class="ta-btn ta-btn-delete" id="taDeleteAll" disabled>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                    stroke-linejoin="round">
-                    <polyline points="3 6 5 6 21 6" />
-                    <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
-                    <path d="M10 11v6M14 11v6" />
-                </svg>
-                حذف جميع المهام
-            </button>
-            <ul class="ta-list" id="taList"></ul>
-            <div class="ta-empty" id="taEmpty"></div>
-        </div>
-    </section> -->
-  <section class="task-app" id="taskApp">
+      <section class="task-app" id="taskApp">
     <div class="ta-card">
       <div class="ta-header">
         <div class="ta-title-wrap">
           <div class="ta-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="4" y="3" width="16" height="18" rx="3"/>
-              <path d="M9 3h6v3H9z"/>
-              <polyline points="8 12 11 15 16 10"/>
-            </svg>
+            <i class="fa-solid fa-clipboard-list" aria-hidden="true"></i>
           </div>
           <div>
             <h1>نظام المهام</h1>
@@ -166,33 +90,25 @@
           <input type="text" id="taDesc" placeholder="اكتب تفاصيل المهمة هنا...">
         </div>
         <button class="ta-btn ta-btn-primary" id="taSubmit">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
-            <line x1="12" y1="5" x2="12" y2="19"/>
-            <line x1="5" y1="12" x2="19" y2="12"/>
-          </svg>
+          <i class="fa-solid fa-plus" aria-hidden="true"></i>
           <span id="taSubmitText">إضافة مهمة</span>
         </button>
         <button class="ta-btn ta-btn-cancel" id="taCancel" hidden>إلغاء التعديل</button>
       </div>
       <div class="ta-search">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-          <circle cx="11" cy="11" r="7"/>
-          <line x1="21" y1="21" x2="16.65" y2="16.65"/>
-        </svg>
+        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
         <input type="text" id="taSearch" placeholder="ابحث عن مهمة...">
       </div>
       <button class="ta-btn ta-btn-delete" id="taDeleteAll" disabled>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="3 6 5 6 21 6"/>
-          <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
-          <path d="M10 11v6M14 11v6"/>
-        </svg>
+        <i class="fa-regular fa-trash-can" aria-hidden="true"></i>
         حذف جميع المهام
       </button>
       <ul class="ta-list" id="taList"></ul>
       <div class="ta-empty" id="taEmpty"></div>
     </div>
   </section>
-    <script src="add_task.js"></script>
+    <script src="../shared/user.js"></script>
+  <script src="../shared/navbar.js"></script>
+  <script src="add_task.js"></script>
 </body>
 </html>

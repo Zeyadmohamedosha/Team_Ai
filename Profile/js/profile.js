@@ -1,39 +1,4 @@
-/* ==========================================================================
-   Team AI — profile.js  (standalone "My Profile" page)
-   1. Saved user (shared with the rest of the site through localStorage)
-   2. Fill the page   3. Change / remove photo   4. Live preview + bio counter
-   5. Save Changes    6. Side-menu logout
-   ========================================================================== */
-
-/* 1. Saved user ----------------------------------------------------------------
-   Your login page should store the user like this after a successful sign-in:
-   localStorage.setItem("teamai_user", JSON.stringify({ name: "...", email: "..." }));
-   This page reads it, and "Save Changes" writes the updated user back
-   (name, bio, photo, initials). When the user changes, a "teamai:user-changed"
-   event is fired so a navbar on the same page can refresh itself. */
-const USER_KEY = "teamai_user";
-const DEMO_USER = { name: "Zeyad", initials: "ZA", email: "zeyad@example.com" };
-const LOGIN_URL = "login.html";   // where Logout sends the user (your sign-in page)
-
-/* Safe storage: some browsers/privacy settings block localStorage.
-   Fall back to memory so the menu still works (it just won't persist). */
-const memoryStore = {};
-const storage = {
-  get(key)        { try { return localStorage.getItem(key); } catch { return memoryStore[key] ?? null; } },
-  set(key, value) { try { localStorage.setItem(key, value); } catch { memoryStore[key] = value; } },
-  remove(key)     { try { localStorage.removeItem(key); } catch { delete memoryStore[key]; } },
-};
-
-function getUser() {
-  try { return JSON.parse(storage.get(USER_KEY)); } catch { return null; }
-}
-
-function getInitials(user) {
-  if (user.initials) return user.initials.toUpperCase();
-  const words = user.name.trim().split(/\s+/);
-  return (words.length > 1 ? words[0][0] + words[1][0] : words[0].slice(0, 2)).toUpperCase();
-}
-
+/* Team AI: My Profile page */
 /* 2-6. The page ------------------------------------------------------------- */
 const MAX_PHOTO_MB = 5;      // biggest photo the user may pick
 const PHOTO_SIZE = 256;      // photo is cropped to a square and shrunk to this many px
@@ -152,18 +117,6 @@ function initProfilePage() {
     window.dispatchEvent(new Event("teamai:user-changed"));   // updates the navbar menu
     notify("Profile updated successfully ✓");
   });
-
-  /* 5. Side-menu logout (same behaviour as the navbar one) ---------------- */
-  $("sideLogout").addEventListener("click", (e) => {
-    e.preventDefault();
-    storage.remove(USER_KEY);
-    window.location.href = LOGIN_URL;
-  });
 }
 
-// Demo only: if nobody is signed in, create the demo user so the page has data to show.
-// In your real site remove the next line; send signed-out visitors to LOGIN_URL instead.
-if (!getUser()) storage.set(USER_KEY, JSON.stringify(DEMO_USER));
-
 try { initProfilePage(); } catch (err) { console.error("initProfilePage failed:", err); }
-
