@@ -5,13 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Meet the developers and designers behind Team AI.">
 <title>Team AI | Our Team</title>
-<link rel="icon" type="image/png" href="images/logo.png">
+<!-- Google Fonts Preconnect -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<!-- Font Awesome -->
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<!-- Favicon -->
+<link rel="icon" type="image/png" href="images/logo.png">
 <script>document.documentElement.classList.add("js")</script>
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../shared/hero-art.css">
 </head>
 <body>
 <!-- start navbar -->
@@ -24,8 +30,8 @@
     <div class="nav-links">
       <a href="../Home/Team-AI/home.html">Home</a>
       <a href="../Home/Team-AI/home.html#tools">Tools</a>
-      <a href="../Home/Team-AI/home.html#about">About</a>
-      <a href="team.html" class="active" aria-current="page">Team</a>
+      <a href="../about/about.html">About</a>
+      <a class="active" href="../team/team.html" aria-current="page">Team</a>
       <a href="../contact1/contact.html">Contact</a>
     </div>
     <div class="user-menu" id="userMenu">
@@ -63,13 +69,14 @@
 <main>
   <!-- start about -->
   <section class="about">
-    <div class="about__inner">
+    <div class="about__inner hero-inner-frame">
       <div class="about__text">
         <span class="pill" data-reveal>Our Team</span>
         <h1 data-reveal>Meet The Minds<br><span class="grad">Behind AI Platform</span></h1>
         <p data-reveal>We are a passionate team of developers, designers, and AI enthusiasts working to build smart tools that make a difference.</p>
         <a href="#team" class="journey-btn" data-reveal>Join Our Journey <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
       </div>
+      <div class="bounded-hero-art" aria-hidden="true"></div>
     </div>
   </section>
   <!-- end about -->
@@ -277,7 +284,7 @@
       <span aria-hidden="true">|</span>
       <a href="#">Cookie Policy</a>
     </div>
-    <a href="#top" class="back-to-top">
+    <a href="#" class="back-to-top">
       <span class="arrow-circle"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></span> Back to top
     </a>
   </div>

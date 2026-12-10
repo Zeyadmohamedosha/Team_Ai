@@ -481,3 +481,14 @@ textarea.input {
     min-width: 0;
   }
 }
+
+/* Full-width band under the navbar: same width as the navbar, content stays centred */
+.page-band {
+  width: 100%;
+  min-height: calc(100vh - 76px);
+  background: linear-gradient(90deg, #eef6ff 0%, #deebfd 55%, #dfe9fd 100%);
+  overflow: hidden;
+}
+@media (max-width: 640px) {
+  .page-band { min-height: calc(100vh - 66px); }
+}

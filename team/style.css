@@ -337,17 +337,19 @@ button:focus-visible {
   align-items: center;
   min-height: max(440px, 36vw);
   padding: clamp(32px, 5vw, 64px) 0;
-  background: #eaf2ff var(--bg-image) right center / cover no-repeat;
+  background: linear-gradient(90deg, #eef6ff 0%, #deebfd 55%, #dfe9fd 100%);
   overflow: hidden;
 }
-
+.bounded-hero-art {
+  background-image: var(--bg-image);
+}
 .about__inner {
   width: var(--container-width);
   margin-inline: auto;
 }
 
 .about__text {
-  max-width: 52%;
+  width: 52%;
 }
 
 .about h1 {
@@ -838,12 +840,11 @@ body {
   .about {
     display: block;
     min-height: 0;
-    padding-bottom: 58vw;
-    background: #eaf2ff var(--bg-image) right bottom / 160% auto no-repeat;
+    padding-bottom: 28px;
   }
 
   .about__text {
-    max-width: none;
+    width: 100%;
   }
 
   .about p {
@@ -933,13 +934,6 @@ body {
   }
 }
 
-@media (max-width: 600px) {
-  .about {
-    padding-bottom: 72vw;
-    background-size: 200% auto;
-  }
-}
-
 @media (max-width: 480px) {
   .footer-top {
     grid-template-columns: 1fr;
@@ -968,3 +962,24 @@ body {
     display: none;
   }
 }
+/* Values section: background runs edge to edge like the navbar; content width unchanged */
+.values {
+  position: relative;
+  isolation: isolate;
+  background: none;
+  border: 0;
+  border-radius: 0;
+}
+.values::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 100vw;
+  transform: translateX(-50%);
+  z-index: -1;
+  background: #fff;
+  border-block: 1px solid #e8e8e8;
+}
+html, body { overflow-x: clip; }

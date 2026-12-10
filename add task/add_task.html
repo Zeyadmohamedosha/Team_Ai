@@ -1,66 +1,68 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Team AI — Navbar</title>
-    <link rel="icon" type="image/png" href="images/logo.png">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Inter:wght@400;500;600;700;800&display=swap"
-        rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="add_task.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Team AI — Navbar</title>
+  <!-- Google Fonts Preconnect -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="images/logo.png">
+  <link rel="stylesheet" href="add_task.css">
 </head>
 <body>
-    <!-- ===== NAVBAR (copy this block into any page) ===== -->
-    <header class="site-header" id="top">
-        <nav class="navbar container" aria-label="Main navigation">
-            <a class="brand" href="#home" aria-label="Team AI home">
-                <img class="brand-logo" src="logo.png" alt="Team AI" width="118" height="46">
-            </a>
-            <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
-            <div class="nav-links">
-                <a href="../Home/Team-AI/home.html">Home</a>
-                <a href="">Tools</a>
-                <a href="">About</a>
-                <a href="../team/team.html">Team</a>
-                <a href="../contact1/contact.html">Contact</a>
+  <!-- ===== NAVBAR (copy this block into any page) ===== -->
+  <header class="site-header" id="top">
+    <nav class="navbar container" aria-label="Main navigation">
+      <a class="brand" href="../Home/Team-AI/home.html" aria-label="Team AI home">
+        <img class="brand-logo" src="logo.png" alt="Team AI" width="118" height="46">
+      </a>
+      <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+      <div class="nav-links">
+        <a href="../Home/Team-AI/home.html">Home</a>
+        <a href="../Home/Team-AI/home.html#tools">Tools</a>
+        <a href="../about/about.html">About</a>
+        <a href="../team/team.html">Team</a>
+        <a href="../contact1/contact.html">Contact</a>
+      </div>
+      <div class="user-menu" id="userMenu">
+        <button class="profile" id="profileBtn" aria-haspopup="true" aria-expanded="false">
+          <span class="avatar" data-user-initials>ZA</span>
+          <span class="profile-name" data-user-name>Zeyad</span>
+          <i class="fa-solid fa-chevron-down chev" aria-hidden="true"></i>
+        </button>
+        <div class="dropdown" id="profileDropdown" role="menu">
+          <div class="dd-head">
+            <span class="avatar big" data-user-initials>ZA</span>
+            <div>
+              <strong data-user-name>Zeyad</strong>
+              <small data-user-email>zeyad@example.com</small>
             </div>
-            <div class="user-menu" id="userMenu">
-                <button class="profile" id="profileBtn" aria-haspopup="true" aria-expanded="false">
-                    <span class="avatar" data-user-initials>ZA</span>
-                    <span class="profile-name" data-user-name>Zeyad</span>
-                    <i class="fa-solid fa-chevron-down chev" aria-hidden="true"></i>
-                </button>
-                <div class="dropdown" id="profileDropdown" role="menu">
-                    <div class="dd-head">
-                        <span class="avatar big" data-user-initials>ZA</span>
-                        <div>
-                            <strong data-user-name>Zeyad</strong>
-                            <small data-user-email>zeyad@example.com</small>
-                        </div>
-                    </div>
-                    <div class="dd-sep"></div>
-                    <a role="menuitem" href="../Profile/profile.html">
-                        <i class="fa-regular fa-user" aria-hidden="true"></i>My Profile
-                    </a>
-                    <a role="menuitem" href="/add task/add_task.html" >
-                        <i class="fa-regular fa-square-plus" aria-hidden="true" ></i> Daily tasks
-                    </a>
-                    <a role="menuitem" href="../help/help.html">
-                        <i class="fa-regular fa-circle-question" aria-hidden="true"></i>Help &amp; Support
-                    </a>
-                    <div class="dd-sep"></div>
-                    <a role="menuitem" href="#" class="logout" id="logoutBtn">
-                        <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i>Logout
-                    </a>
-                </div>
-        </nav>
-    </header>
-    <!-- ===== END NAVBAR ===== -->
+          </div>
+          <div class="dd-sep"></div>
+          <a role="menuitem" href="../Profile/profile.html">
+            <i class="fa-regular fa-user" aria-hidden="true"></i>My Profile
+          </a>
+          <a role="menuitem" href="../add task/add_task.html" aria-current="page">
+            <i class="fa-regular fa-square-plus" aria-hidden="true"></i> Daily tasks
+          </a>
+          <a role="menuitem" href="../help/help.html">
+            <i class="fa-regular fa-circle-question" aria-hidden="true"></i>Help &amp; Support
+          </a>
+          <div class="dd-sep"></div>
+          <a role="menuitem" href="#" class="logout" id="logoutBtn">
+            <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i>Logout
+          </a>
+        </div>
+    </nav>
+  </header>
+  <!-- ===== END NAVBAR ===== -->
   <section class="task-app" id="taskApp">
     <div class="ta-card">
       <div class="ta-header">
@@ -106,7 +108,7 @@
       <div class="ta-empty" id="taEmpty"></div>
     </div>
   </section>
-    <script src="add_task.js"></script>
+  <script src="add_task.js"></script>
   <script src="../shared/avatar.js"></script>
 </body>
 </html>

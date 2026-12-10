@@ -1,7 +1,7 @@
 /* 1. Tokens ------------------------------------------------ */
 :root {
   /* change the hero background image here (path or full URL) */
-  --bg-image: url("contact0.png");
+  --bg-image: url("contact-hero.png");
   --navy: #12366f;          /* headings */
   --text: #3a5174;          /* body text */
   --muted: #566b8a;         /* secondary text (WCAG AA on white) */
@@ -70,13 +70,14 @@ summary:focus-visible {
 }
 .badge {
   display: inline-block;
-  margin-bottom: 22px;
-  padding: 8px 20px;
+  margin-bottom: 10px;
+  padding: 8px 15px;
   border-radius: 999px;
-  background: linear-gradient(180deg, #dbe8ff, #e8f0ff);
-  border: 1px solid var(--border);
-  font-size: 12px;
-  font-weight: 600;
+  background: linear-gradient(180deg, #dbe8ff, #fcfdff);
+  border: 1px solid var(--line);
+  color: var(--blue);
+  font-size: 18px;
+  font-weight: 500;
   letter-spacing: .04em;
 }
 /* 3. Navbar ------------------------------------------------ */
@@ -285,15 +286,24 @@ summary:focus-visible {
   min-height: max(440px, 36vw);
   margin-bottom: 50px;
   padding: clamp(32px, 5vw, 64px) 0;
-  background: #eaf2ff var(--bg-image) right center / cover no-repeat;
+  background: linear-gradient(90deg, #eef6ff 0%, #deebfd 55%, #dfe9fd 100%);
   overflow: hidden;
+}
+.bounded-hero-art {
+  background-image: var(--bg-image);
+  aspect-ratio: 1.39;
+}
+.about .bounded-hero-art {
+  /* This Contact asset already fades to transparent on all sides. */
+  -webkit-mask-image: none;
+  mask-image: none;
 }
 .about__inner {
   width: var(--container-width);
   margin-inline: auto;
 }
 .about__text {
-  max-width: 52%;
+  width: 52%;
 }
 .about h1 {
   margin: 14px 0 10px;
@@ -787,11 +797,10 @@ body {
   .about {
     display: block;
     min-height: 0;
-    padding-bottom: 58vw;
-    background: #eaf2ff var(--bg-image) right bottom / 160% auto no-repeat;
+    padding-bottom: 28px;
   }
   .about__text {
-    max-width: none;
+    width: 100%;
   }
   .about p,
   .features {
@@ -873,10 +882,6 @@ body {
   }
 }
 @media (max-width: 600px) {
-  .about {
-    padding-bottom: 72vw;
-    background-size: 200% auto;
-  }
   .features {
     grid-template-columns: 1fr;
   }

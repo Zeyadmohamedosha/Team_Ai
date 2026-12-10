@@ -375,8 +375,16 @@ img {
     background: linear-gradient(180deg, #f4f5ff, #eef0ff);
     overflow: hidden
 }
-.hero::before,
-.hero::after {
+.hero > .hero-accent-frame {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+    mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+}
+.hero-accent-frame::before,
+.hero-accent-frame::after {
     content: "";
     position: absolute;
     width: clamp(240px, 38vw, 420px);
@@ -385,12 +393,12 @@ img {
     z-index: 0;
     animation: drift 12s ease-in-out infinite alternate
 }
-.hero::before {
+.hero-accent-frame::before {
     left: -12%;
     top: -50%;
     background: #dfe6ff
 }
-.hero::after {
+.hero-accent-frame::after {
     right: -12%;
     bottom: -50%;
     background: #e3dcff;

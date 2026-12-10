@@ -932,3 +932,12 @@ img {
     transition: none !important;
   }
 }
+/* Full-width band under the navbar: same width as the navbar, card stays centred */
+.task-app {
+  width: 100%;
+  min-height: calc(100vh - 76px);
+  background: linear-gradient(90deg, #eef6ff 0%, #deebfd 55%, #dfe9fd 100%);
+}
+@media (max-width: 640px) {
+  .task-app { min-height: calc(100vh - 66px); }
+}

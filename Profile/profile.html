@@ -1,32 +1,35 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My Profile | Team AI</title>
-  <link rel="icon" type="image/png" href="images/logo.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/navbar.css">
-  <link rel="stylesheet" href="css/profile.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Profile | Team AI</title>
+<!-- Google Fonts Preconnect -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<!-- Favicon -->
+<link rel="icon" type="image/png" href="images/logo.png">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/navbar.css">
+<link rel="stylesheet" href="css/profile.css">
 </head>
-
 <body>
-
   <!-- ===== NAVBAR ===== -->
   <header class="site-header" id="top">
     <nav class="navbar container" aria-label="Main navigation">
-      <a class="brand" href="index.html#home" aria-label="Team AI home">
+      <a class="brand" href="../Home/Team-AI/home.html" aria-label="Team AI home">
         <img class="brand-logo" src="images/logo.png" alt="Team AI" width="118" height="46">
       </a>
       <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
       <div class="nav-links">
         <a href="../Home/Team-AI/home.html">Home</a>
-        <a href="">Tools</a>
-        <a href="">About</a>
+        <a href="../Home/Team-AI/home.html#tools">Tools</a>
+        <a href="../about/about.html">About</a>
         <a href="../team/team.html">Team</a>
         <a href="../contact1/contact.html">Contact</a>
       </div>
@@ -45,7 +48,7 @@
             </div>
           </div>
           <div class="dd-sep"></div>
-          <a role="menuitem" href="./profile.html">
+          <a role="menuitem" href="../Profile/profile.html" aria-current="page">
             <i class="fa-regular fa-user" aria-hidden="true"></i>My Profile
           </a>
           <a role="menuitem" href="../add task/add_task.html">
@@ -63,8 +66,8 @@
     </nav>
   </header>
   <!-- ===== END NAVBAR ===== -->
-
   <!-- ===== PROFILE PAGE ===== -->
+  <div class="page-band">
   <main class="profile-page container">
     <!-- ===== Profile card ===== -->
     <section class="profile-card" aria-labelledby="profileTitle">
@@ -75,9 +78,7 @@
           <p>Manage your personal information</p>
         </div>
       </header>
-
       <div class="profile-body">
-
         <!-- photo -->
         <div class="photo-card">
           <div class="photo-wrap">
@@ -92,7 +93,6 @@
           <button type="button" class="remove-photo" id="removePhoto" hidden>Remove photo</button>
           <p class="photo-error" id="photoError" role="alert"></p>
         </div>
-
         <!-- form -->
         <form class="profile-form" id="profileForm" novalidate>
           <div class="field-row">
@@ -103,7 +103,6 @@
               <p class="hint" id="nameHint">You can update your name anytime.</p>
             </div>
           </div>
-
           <div class="field-row">
             <span class="field-icon"><i class="fa-regular fa-envelope" aria-hidden="true"></i></span>
             <div class="field-body">
@@ -115,7 +114,6 @@
               <p class="hint" id="emailHint">Your email address is used to sign in and cannot be changed here.</p>
             </div>
           </div>
-
           <div class="field-row">
             <span class="field-icon"><i class="fa-solid fa-circle-info" aria-hidden="true"></i></span>
             <div class="field-body">
@@ -126,7 +124,6 @@
               </p>
             </div>
           </div>
-
           <div class="form-actions">
             <button class="btn btn-primary btn-save" type="submit"><i class="fa-regular fa-floppy-disk" aria-hidden="true"></i>Save Changes</button>
           </div>
@@ -134,13 +131,12 @@
       </div>
     </section>
   </main>
-
+  </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <!-- ===== END PROFILE PAGE ===== -->
-
   <script src="js/user.js"></script>
   <script src="js/navbar.js"></script>
   <script src="js/profile.js"></script>
+  <script src="../shared/avatar.js"></script>
 </body>
-
 </html>

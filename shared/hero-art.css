@@ -1,0 +1,32 @@
+/* The outer hero paints the full-width band. Its inner frame matches .navbar. */
+.hero-inner-frame {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 1.5vw, 24px);
+}
+.bounded-hero-art {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 560px;
+  margin-inline-start: auto;
+  aspect-ratio: 1.27;
+  /* The source images include a blank left half. Position the illustrated part here. */
+  background-position: right center;
+  background-size: 215% 100%;
+  background-repeat: no-repeat;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 94%, transparent), linear-gradient(transparent, #000 8%, #000 92%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 94%, transparent), linear-gradient(transparent, #000 8%, #000 92%, transparent);
+  mask-composite: intersect;
+}
+@media (max-width: 960px) {
+  .hero-inner-frame {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .bounded-hero-art {
+    flex: none;
+    width: 100%;
+    margin-inline: auto;
+  }
+}
